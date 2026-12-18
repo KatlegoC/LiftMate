@@ -3,6 +3,14 @@
     {
       "source": "/terms",
       "destination": "/"
+    },
+    {
+      "source": "/wa/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/api/wa/:path*",
+      "destination": "https://willing-involves-fed-engage.trycloudflare.com/api/wa/:path*"
     }
   ]
 }

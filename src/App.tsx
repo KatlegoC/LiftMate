@@ -9,12 +9,18 @@ import CTA from './components/CTA';
 import Footer from './components/Footer';
 import PostRideForm from './components/PostRideForm';
 import AvailableRides from './components/AvailableRides';
+import { WhatsAppFormRoute } from './wa/WhatsAppForms';
 
 function App() {
   const [isPostRideFormOpen, setIsPostRideFormOpen] = useState(false);
   const [refreshRides, setRefreshRides] = useState(0);
 
   const isTermsPage = window.location.pathname === '/terms';
+  const isWhatsAppForm = window.location.pathname.startsWith('/wa/');
+
+  if (isWhatsAppForm) {
+    return <WhatsAppFormRoute />;
+  }
 
   const scrollToFindRide = () => {
     const element = document.getElementById('find-ride');
