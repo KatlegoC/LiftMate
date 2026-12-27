@@ -78,6 +78,23 @@ Currently using **LiftMateLogo** (Version 1) throughout the site.
 - Primary: `emerald-500` (#10B981)
 - Secondary: `emerald-600` (#059669)
 
+## Paystack
+
+Test mode first. Keys stay in `.env` locally and in the host secret manager later. Never commit them.
+
+Dashboard steps for the owner:
+
+1. Settings → API Keys & Webhooks → set the **Test Webhook URL** to `https://<tunnel-or-staging>/api/webhooks/paystack`.
+2. Settings → Preferences → disable OTP for transfers. This needs a registered business.
+3. Later, in live mode, ask Paystack support to enable Transfers and manual payouts.
+
+Local development: keep the Cloudflare tunnel running, then set the Test Webhook URL to the tunnel plus `/api/webhooks/paystack`.
+
+```bash
+npm test
+npm run paystack:smoke
+```
+
 ## License
 
 MIT

@@ -27,10 +27,10 @@ export const Header: React.FC = () => {
               Safety
             </a>
             <a
-              href="#find-ride"
+              href="#whatsapp"
               className="bg-emerald-600 text-white px-6 py-2 rounded-lg hover:bg-emerald-700 transition-colors"
             >
-              Get Started
+              Book on WhatsApp
             </a>
           </div>
 
@@ -69,11 +69,11 @@ export const Header: React.FC = () => {
               Safety
             </a>
             <a
-              href="#find-ride"
+              href="#whatsapp"
               className="block bg-emerald-600 text-white px-6 py-2 rounded-lg hover:bg-emerald-700 transition-colors w-full text-center"
               onClick={() => setIsMenuOpen(false)}
             >
-              Get Started
+              Book on WhatsApp
             </a>
           </div>
         )}

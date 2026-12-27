@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { MapPin, Calendar, Clock, Users, Car, Search, Filter, UserPlus, Phone, User } from 'lucide-react';
 import { supabase, RidePost } from '../lib/supabase';
 import PostRideForm from './PostRideForm';
+import { BOOK_WHATSAPP_URL } from '../lib/whatsapp';
 
 interface Ride extends RidePost {
   id: string;
@@ -106,13 +107,8 @@ export const AvailableRides: React.FC<AvailableRidesProps> = ({ refreshTrigger }
     return date.toLocaleDateString('en-ZA', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
   };
 
-  const handleContact = (ride: Ride) => {
-    const phoneNumber = ride.phone_number.replace(/\D/g, ''); // Remove non-digits
-    if (ride.is_whatsapp) {
-      window.open(`https://wa.me/27${phoneNumber}`, '_blank');
-    } else {
-      window.open(`tel:${ride.phone_number}`, '_blank');
-    }
+  const handleContact = (_ride: Ride) => {
+    window.open(BOOK_WHATSAPP_URL, '_blank');
   };
 
   const handleRequestSuccess = () => {
@@ -349,10 +345,7 @@ export const AvailableRides: React.FC<AvailableRidesProps> = ({ refreshTrigger }
                       </div>
                       <div className="flex items-center gap-2">
                         <Phone size={16} className="text-emerald-600" />
-                        <span>{ride.phone_number}</span>
-                        {ride.is_whatsapp && (
-                          <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded">WhatsApp</span>
-                        )}
+                        <span>Book through liftmate WhatsApp</span>
                       </div>
                     </div>
 
@@ -402,7 +395,7 @@ export const AvailableRides: React.FC<AvailableRidesProps> = ({ refreshTrigger }
                           : 'bg-emerald-600 text-white hover:bg-emerald-700'
                       }`}
                     >
-                      {ride.ride_type === 'request' ? 'Contact Rider' : 'Contact Driver'}
+                      Book on WhatsApp
                     </button>
                   </div>
                 </div>

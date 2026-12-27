@@ -40,7 +40,7 @@ function Done({ title, body }: { title: string; body: string }) {
 }
 
 function useSession() {
-  const [session, setSession] = useState<{ phone: string; purpose: string; first_name?: string | null } | null>(null);
+  const [session, setSession] = useState<Awaited<ReturnType<typeof fetchSession>> | null>(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -277,6 +277,69 @@ export function DriverPayoutPage() {
   );
 }
 
+export function PostTripPage() {
+  const { session, error } = useSession();
+  const [done, setDone] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [seats, setSeats] = useState<number | null>(null);
+  const seatCount = seats ?? session?.default_seats ?? 3;
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+    setSaving(true);
+    setFormError('');
+    try {
+      await postForm('/api/wa/post-trip', { ...data, seats: seatCount });
+      setDone(true);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Could not post the trip');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Shell title="Post a trip" step="Driver">
+      {error ? <p className="text-red-700">{error}</p> : null}
+      {done ? <Done title="Your trip is live." body="Close this page. We've sent the details to you in WhatsApp." /> : null}
+      {session && !done ? (
+        <form onSubmit={onSubmit}>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="From"><input className={inputClass} name="pickup_location" placeholder="Cape Town" required /></Field>
+            <Field label="To"><input className={inputClass} name="dropoff_location" placeholder="Johannesburg" required /></Field>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Pickup spot"><input className={inputClass} name="pickup_area" placeholder="e.g. Bellville" /></Field>
+            <Field label="Drop-off spot"><input className={inputClass} name="dropoff_area" placeholder="e.g. Sandton" /></Field>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Date"><input className={inputClass} name="departure_date" type="date" min={session.today} required /></Field>
+            <Field label="Time"><input className={inputClass} name="departure_time" type="time" required /></Field>
+          </div>
+          <div className="mt-4">
+            <p className="text-sm font-semibold">Seats available</p>
+            <div className="mt-2 flex items-center justify-center gap-6">
+              <button type="button" className="w-10 h-10 rounded-full border" onClick={() => setSeats(Math.max(1, seatCount - 1))}>−</button>
+              <span className="text-2xl font-semibold">{seatCount}</span>
+              <button type="button" className="w-10 h-10 rounded-full border" onClick={() => setSeats(Math.min(8, seatCount + 1))}>+</button>
+            </div>
+          </div>
+          <Field label="Fuel share per seat (R)" help="A fair split of petrol for the distance, not for profit.">
+            <input className={inputClass} name="price_per_seat" type="number" inputMode="decimal" min={1} max={5000} placeholder="480" required />
+          </Field>
+          <Field label="Notes for riders">
+            <textarea className={inputClass} name="comments" rows={3} maxLength={500} placeholder="e.g. One stop in Bloemfontein, no smoking" />
+          </Field>
+          <button className={buttonClass} type="submit" disabled={saving}>{saving ? 'Posting…' : 'Post trip'}</button>
+          {formError ? <p className="text-red-700 mt-3">{formError}</p> : null}
+        </form>
+      ) : null}
+    </Shell>
+  );
+}
+
 export function WhatsAppFormRoute() {
   const path = window.location.pathname;
   if (path.startsWith('/wa/rider-details')) return <RiderDetailsPage />;
@@ -284,5 +347,6 @@ export function WhatsAppFormRoute() {
   if (path.startsWith('/wa/driver-car')) return <DriverCarPage />;
   if (path.startsWith('/wa/driver-verify')) return <VerifyIdPage role="driver" />;
   if (path.startsWith('/wa/driver-payout')) return <DriverPayoutPage />;
+  if (path.startsWith('/wa/post-trip')) return <PostTripPage />;
   return null;
 }

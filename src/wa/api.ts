@@ -13,7 +13,13 @@ export async function fetchSession() {
   const res = await fetch(waApi(`/api/wa/session?token=${encodeURIComponent(token)}`));
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'This registration link has expired. Reply HI in WhatsApp for a new one.');
-  return data as { phone: string; purpose: string; first_name?: string | null };
+  return data as {
+    phone: string;
+    purpose: string;
+    first_name?: string | null;
+    default_seats?: number | null;
+    today?: string;
+  };
 }
 
 export async function postForm(path: string, body: Record<string, unknown>) {

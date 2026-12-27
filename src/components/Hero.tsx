@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, ShieldCheck, MapPin, CheckCircle } from 'lucide-react';
+import { BOOK_WHATSAPP_URL, DRIVE_WHATSAPP_URL } from '../lib/whatsapp';
 
 interface HeroProps {
   onPostRide?: () => void;
@@ -35,19 +36,23 @@ export const Hero: React.FC<HeroProps> = ({ onPostRide, onFindRide }) => {
               Post a ride or find one instantly. No commissions. No subscriptions. Totally free.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <button 
-                onClick={onFindRide}
+              <a
+                href={BOOK_WHATSAPP_URL}
                 className="bg-emerald-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2 shadow-lg"
               >
-                Find a Ride
+                Book a lift on WhatsApp
                 <ArrowRight size={20} />
-              </button>
-              <button 
-                onClick={onPostRide}
+              </a>
+              <a
+                href={DRIVE_WHATSAPP_URL}
                 className="bg-white text-emerald-600 px-8 py-4 rounded-lg text-lg font-semibold border-2 border-emerald-600 hover:bg-emerald-50 transition-colors shadow-lg"
               >
-                Post a Ride
-              </button>
+                Drive with liftmate
+              </a>
+            </div>
+            <div className="mt-4 flex flex-col gap-2 text-sm sm:flex-row sm:justify-center lg:justify-start">
+              <button type="button" onClick={onFindRide} className="text-white/90 underline lg:text-emerald-700">Browse listed trips</button>
+              <button type="button" onClick={onPostRide} className="text-white/90 underline lg:text-emerald-700">Post on the website</button>
             </div>
 
             {/* Stats - Icons Only */}

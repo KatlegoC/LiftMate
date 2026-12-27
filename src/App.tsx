@@ -10,6 +10,9 @@ import Footer from './components/Footer';
 import PostRideForm from './components/PostRideForm';
 import AvailableRides from './components/AvailableRides';
 import { WhatsAppFormRoute } from './wa/WhatsAppForms';
+import { WhatsAppEntry } from './components/WhatsAppEntry';
+import { PayReturnPage } from './pay/PayReturn';
+import { AdminMoneyPage } from './admin/AdminMoney';
 
 function App() {
   const [isPostRideFormOpen, setIsPostRideFormOpen] = useState(false);
@@ -20,6 +23,14 @@ function App() {
 
   if (isWhatsAppForm) {
     return <WhatsAppFormRoute />;
+  }
+
+  if (window.location.pathname === '/pay/return') {
+    return <PayReturnPage />;
+  }
+
+  if (window.location.pathname === '/admin/money') {
+    return <AdminMoneyPage />;
   }
 
   const scrollToFindRide = () => {
@@ -53,6 +64,7 @@ function App() {
           onPostRide={() => setIsPostRideFormOpen(true)}
           onFindRide={scrollToFindRide}
         />
+        <WhatsAppEntry />
         <AvailableRides refreshTrigger={refreshRides} />
         <Features />
         <HowItWorks />

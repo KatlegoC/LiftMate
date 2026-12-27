@@ -9,10 +9,24 @@
       "destination": "/"
     },
     {
+      "source": "/pay/return",
+      "destination": "/"
+    },
+    {
+      "source": "/admin/money",
+      "destination": "/"
+    },
+    {
       "source": "/api/wa/:path*",
-      "destination": "https://willing-involves-fed-engage.trycloudflare.com/api/wa/:path*"
+      "destination": "https://elsrprjtwofegfhrfycr.supabase.co/functions/v1/site-api/api/wa/:path*"
+    },
+    {
+      "source": "/api/pay/:path*",
+      "destination": "https://elsrprjtwofegfhrfycr.supabase.co/functions/v1/site-api/api/pay/:path*"
+    },
+    {
+      "source": "/api/admin/:path*",
+      "destination": "https://elsrprjtwofegfhrfycr.supabase.co/functions/v1/site-api/api/admin/:path*"
     }
   ]
 }
-
-
