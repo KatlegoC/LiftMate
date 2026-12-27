@@ -1,0 +1,55 @@
+/* liftmate dark theme tokens — keep the existing Supabase-style look */
+:root {
+  /* surfaces */
+  --lm-bg: #121212;          /* page */
+  --lm-bg-band: #151515;     /* trust strip / alternate band */
+  --lm-surface: #171717;     /* cards */
+  --lm-surface-2: #1C1C1C;   /* rows, fields inside cards */
+  --lm-border: #2E2E2E;      /* card borders */
+  --lm-border-soft: #242424; /* section dividers */
+  --lm-border-strong: #3A3A3A;
+
+  /* text */
+  --lm-text: #EDEDED;
+  --lm-text-muted: #A0A0A0;  /* passes 4.5:1 on --lm-bg */
+  --lm-text-dim: #8F8F8F;
+
+  /* brand */
+  --lm-green: #3ECF8E;       /* accent text, icons, highlights */
+  --lm-green-btn: #006239;   /* primary button fill (border = --lm-green) */
+  --lm-green-btn-hover: #007A47;
+  --lm-green-glow: rgba(62, 207, 142, 0.18);
+  --lm-orange: #F2A33A;      /* logo passenger dot only */
+
+  /* WhatsApp-style mock (dark) */
+  --wa-bg: #0B141A;
+  --wa-bar: #202C33;
+  --wa-in: #202C33;
+  --wa-out: #005C4B;
+  --wa-text: #E9EDEF;
+  --wa-meta: #8696A0;
+  --wa-link: #53BDEB;
+  --wa-send: #00A884;
+
+  /* type */
+  --lm-font: "Inter", system-ui, sans-serif;
+  --lm-font-mono: "Source Code Pro", ui-monospace, monospace;  /* times, prices, kicker labels */
+  --lm-font-logo: "Sora", "Inter", sans-serif;                /* wordmark only */
+
+  /* shape */
+  --lm-radius-card: 16px;
+  --lm-radius-row: 10px;
+  --lm-radius-btn: 8px;
+  --lm-container: 1200px;
+  --lm-shadow-float: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Tailwind (if the site uses it): add to tailwind.config theme.extend
+colors: {
+  lm: { bg:'#121212', band:'#151515', surface:'#171717', surface2:'#1C1C1C', border:'#2E2E2E',
+        line:'#242424', text:'#EDEDED', muted:'#A0A0A0', green:'#3ECF8E', btn:'#006239', btnHover:'#007A47' },
+  wa: { bg:'#0B141A', bar:'#202C33', in:'#202C33', out:'#005C4B', text:'#E9EDEF', meta:'#8696A0', link:'#53BDEB', send:'#00A884' }
+},
+fontFamily: { sans:['Inter','system-ui','sans-serif'], mono:['"Source Code Pro"','ui-monospace','monospace'], logo:['Sora','Inter','sans-serif'] },
+borderRadius: { card:'16px', row:'10px' }
+*/

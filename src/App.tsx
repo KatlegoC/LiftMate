@@ -1,8 +1,11 @@
 import Header from './components/Header';
 import Hero from './components/Hero';
+import TrustStrip from './components/TrustStrip';
 import Features from './components/Features';
 import HowItWorks from './components/HowItWorks';
-import Safety from './components/Safety';
+import PopularRoutes from './components/PopularRoutes';
+import FuelShare from './components/FuelShare';
+import Faq from './components/Faq';
 import Terms from './components/Terms';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
@@ -39,14 +42,17 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-clip">
       <Header />
       <main>
         <Hero />
+        <TrustStrip />
         <Features />
         <HowItWorks />
+        <PopularRoutes />
         <AvailableRides />
-        <Safety />
+        <FuelShare />
+        <Faq />
         <CTA />
       </main>
       <Footer />

@@ -89,7 +89,7 @@ export const Terms: React.FC = () => {
             repeated complaints, or any conduct that harms other users or LiftMate.
           </p>
 
-          <h3 className="m-0 mt-10 font-heading text-lg font-semibold text-ink">11. Privacy</h3>
+          <h3 id="privacy" className="m-0 mt-10 scroll-mt-24 font-heading text-lg font-semibold text-ink">11. Privacy</h3>
           <p>
             We process your personal information in line with POPIA. We collect data such as account details, trip information,
             and communications to operate the platform and keep users safe. You may request access, correction, or deletion of

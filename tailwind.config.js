@@ -7,8 +7,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Inter Variable"', 'Inter', 'Arial', 'sans-serif'],
-        heading: ['"Manrope Variable"', 'Manrope', 'Arial', 'sans-serif'],
+        sans: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
+        heading: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"Source Code Pro Variable"', '"Source Code Pro"', 'ui-monospace', 'Menlo', 'monospace'],
       },
       colors: {
         emerald: {
@@ -21,21 +22,46 @@ export default {
           soft: '#10291e',
           ring: '#30ba79',
           solid: '#006239',
-          'solid-hover': '#007a48',
+          'solid-hover': '#007a47',
         },
         ink: '#ededed',
         muted: '#a0a0a0',
+        dim: '#8f8f8f',
         subtle: '#c4c4c4',
         canvas: '#121212',
+        band: '#151515',
         surface: '#171717',
-        raised: '#1f1f1f',
+        raised: '#1c1c1c',
+        edge: '#2e2e2e',
+        'edge-soft': '#242424',
+        'edge-strong': '#3a3a3a',
         line: 'rgba(255, 255, 255, 0.08)',
+        accent: '#f2a33a',
+        wa: {
+          bg: '#0b141a',
+          bar: '#202c33',
+          in: '#202c33',
+          out: '#005c4b',
+          text: '#e9edef',
+          meta: '#8696a0',
+          link: '#53bdeb',
+          send: '#00a884',
+        },
+      },
+      borderRadius: {
+        card: '16px',
+        row: '10px',
+        btn: '8px',
+      },
+      boxShadow: {
+        float: '0 12px 40px rgba(0, 0, 0, 0.5)',
       },
       fontWeight: {
         book: '450',
       },
       maxWidth: {
         site: '1280px',
+        page: '1200px',
       },
       keyframes: {
         'lm-marquee': { to: { transform: 'translateX(-50%)' } },

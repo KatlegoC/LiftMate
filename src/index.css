@@ -1,5 +1,5 @@
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/source-code-pro';
 
 @tailwind base;
 @tailwind components;
@@ -16,9 +16,14 @@
     font-synthesis: none;
   }
 
+  ::selection {
+    background: rgb(62 207 142 / 0.3);
+  }
+
   a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid #30ba79;
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #3ecf8e;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -26,48 +31,61 @@
 
 @layer components {
   .lm-container {
-    @apply mx-auto w-full max-w-site px-6 md:px-8 lg:px-12 xl:px-24;
+    @apply mx-auto w-full max-w-page px-6;
   }
 
   .lm-btn {
-    --raised: 0 1px 3px #00000033, inset 0 1px 0 #ffffff0a, inset 0 0 0 1px #ffffff14;
-    @apply relative inline-flex h-[38px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[9.3px] border-0 px-4 py-2 text-[15px] font-medium leading-5 no-underline md:text-sm;
-    box-shadow: var(--raised);
-    transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), scale 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    @apply relative inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-btn border border-edge-strong bg-raised px-[18px] text-[15px] font-medium leading-5 text-ink no-underline md:text-sm;
+    transition: background-color 0.15s ease, border-color 0.15s ease, scale 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lm-btn:hover {
+    @apply border-[#4a4a4a] bg-[#232323];
   }
 
   .lm-btn:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px #121212, 0 0 0 4px rgb(62 207 142 / 0.55), var(--raised);
+    box-shadow: 0 0 0 2px #121212, 0 0 0 4px rgb(62 207 142 / 0.55);
   }
 
   .lm-btn-primary {
-    --raised: 0 1px 3px #00000033, inset 0 0 0 1px rgb(62 207 142 / 0.3);
-    @apply bg-brand-solid text-[#fafcfb] hover:bg-brand-solid-hover;
-    background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.015), rgb(0 0 0 / 0.01));
+    @apply border-brand bg-brand-solid text-white;
+  }
+
+  .lm-btn-primary:hover {
+    @apply border-brand bg-brand-solid-hover;
   }
 
   .lm-btn-secondary {
-    --raised: 0 1px 3px #00000033, inset 0 1px 0 #ffffff0a, inset 0 0 0 1px #ffffff1f;
-    @apply bg-raised text-ink hover:bg-[#2a2a2a];
+    @apply bg-raised;
   }
 
   .lm-btn-sm {
-    @apply h-[26px] rounded-[7px] px-2.5 py-1 text-xs;
+    @apply md:h-9 md:px-3.5;
+  }
+
+  .lm-btn-lg {
+    @apply h-[50px] px-[22px] text-[15px];
   }
 
   .lm-card {
-    @apply relative rounded-2xl p-px transition-shadow duration-150;
-    background: linear-gradient(#2e2e2e, #232323);
-  }
-
-  .lm-card:hover {
-    background: linear-gradient(#3a3a3a, #2a2a2a);
-    box-shadow: 0 4px 6px -1px #0000004d, 0 2px 4px -2px #0000004d;
+    @apply relative rounded-card border border-edge bg-surface;
   }
 
   .lm-card-panel {
     @apply relative h-full overflow-hidden rounded-[15px] bg-surface;
+  }
+
+  .lm-kicker {
+    @apply m-0 font-mono text-[13px] uppercase tracking-[0.08em] text-brand;
+  }
+
+  .lm-h2 {
+    @apply m-0 text-[32px] font-semibold leading-[1.12] tracking-[-0.025em] min-[900px]:text-[44px];
+  }
+
+  .lm-row {
+    @apply rounded-row border border-[#2a2a2a] bg-raised px-3.5 py-3;
   }
 
   .lm-section-title {
@@ -79,7 +97,7 @@
   }
 
   .lm-pill {
-    @apply cursor-pointer whitespace-nowrap rounded-full border border-line bg-canvas px-3 py-1.5 text-sm leading-5 opacity-80 transition-all duration-150 hover:border-muted md:px-8 md:py-2;
+    @apply cursor-pointer whitespace-nowrap rounded-full border border-edge bg-canvas px-3 py-1.5 text-sm leading-5 opacity-80 transition-all duration-150 hover:border-muted md:px-8 md:py-2;
   }
 
   .lm-pill[aria-selected='true'],
@@ -88,11 +106,11 @@
   }
 
   .lm-input {
-    @apply w-full rounded-[9.3px] border border-white/15 bg-raised px-3 py-2.5 text-base text-ink outline-none transition-shadow placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand-ring/30 disabled:bg-white/5 disabled:text-muted;
+    @apply w-full rounded-btn border border-edge-strong bg-raised px-3 py-2.5 text-base text-ink outline-none transition-shadow placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand-ring/30 disabled:bg-white/5 disabled:text-muted;
   }
 
   .lm-label {
-    @apply font-mono text-xs uppercase tracking-[1.2px] text-[#8a8a8a];
+    @apply font-mono text-xs uppercase tracking-[1.2px] text-dim;
   }
 }
 
@@ -103,6 +121,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {

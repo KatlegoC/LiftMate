@@ -1,20 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { LiftMateLogo } from './LiftMateLogo';
+import { Menu, X } from 'lucide-react';
 import { BOOK_WHATSAPP_URL, DRIVE_WHATSAPP_URL } from '../lib/whatsapp';
 
 const links = [
-  { href: '/#features', label: 'Features' },
-  { href: '/#how-it-works', label: 'How it works' },
-  { href: '/#find-ride', label: 'Trips' },
+  { href: '/#how', label: 'How it works' },
+  { href: '/#routes', label: 'Routes' },
   { href: '/#safety', label: 'Safety' },
-  { href: '/terms', label: 'Terms' },
+  { href: '/#drivers', label: 'For drivers' },
+  { href: '/#faq', label: 'FAQ' },
 ];
 
-export function Wordmark() {
+export function Wordmark({ className = 'h-[22px]' }: { className?: string }) {
   return (
-    <a href="/" className="flex shrink-0 items-center gap-2" aria-label="LiftMate home">
-      <LiftMateLogo size={26} />
-      <span className="font-heading text-[19px] font-bold tracking-[-0.02em] text-ink">LiftMate</span>
+    <a href="/" className="flex shrink-0 items-center py-2" aria-label="liftmate home">
+      <img src="/brand/liftmate-logo.svg" alt="liftmate" width={137} height={22} className={`${className} w-auto`} />
     </a>
   );
 }
@@ -30,73 +29,71 @@ export const Header: React.FC = () => {
   }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 h-[65px] border-b border-line bg-canvas/80 backdrop-blur">
-      <nav className="lm-container flex h-16 items-center">
+    <header className="sticky top-0 z-40 border-b border-edge-soft bg-canvas/85 backdrop-blur-md">
+      <nav className="lm-container flex h-[68px] items-center gap-6" aria-label="Main">
         <Wordmark />
 
-        <div className="ml-8 hidden h-16 items-stretch lg:flex">
+        <div className="mx-auto hidden items-center gap-1 min-[900px]:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="flex items-center px-2.5 text-sm font-medium transition-colors duration-200 hover:text-brand"
+              className="rounded-md px-3 py-2 text-sm text-subtle transition-colors hover:text-ink"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <div className="ml-auto hidden items-center gap-2 lg:flex">
-          <a href={DRIVE_WHATSAPP_URL} className="lm-btn lm-btn-secondary lm-btn-sm">
-            Drive with LiftMate
+        <div className="ml-auto flex items-center gap-2 min-[900px]:ml-0">
+          <a href={DRIVE_WHATSAPP_URL} className="lm-btn lm-btn-sm hidden min-[900px]:inline-flex">
+            Drive with liftmate
           </a>
           <a href={BOOK_WHATSAPP_URL} className="lm-btn lm-btn-primary lm-btn-sm">
             Book a lift
           </a>
+          <button
+            type="button"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-muted hover:text-ink min-[900px]:hidden"
+            onClick={() => setIsMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={isMenuOpen}
+          >
+            <Menu size={22} />
+          </button>
         </div>
-
-        <button
-          type="button"
-          className="ml-auto flex h-10 w-10 flex-col justify-center gap-[5px] rounded-md px-2 lg:hidden"
-          onClick={() => setIsMenuOpen(true)}
-          aria-label="Open menu"
-          aria-expanded={isMenuOpen}
-        >
-          <span className="h-0.5 w-6 bg-[#737373]" />
-          <span className="h-0.5 w-6 bg-[#737373]" />
-        </button>
       </nav>
 
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-surface lg:hidden">
-          <div className="flex h-16 shrink-0 items-center justify-between px-6">
+        <div className="fixed inset-0 z-50 flex flex-col bg-canvas min-[900px]:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="lm-container flex h-[68px] shrink-0 items-center justify-between border-b border-edge-soft">
             <Wordmark />
             <button
               type="button"
-              className="h-10 w-10 text-3xl font-extralight text-[#8a8a8a]"
+              className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-muted hover:text-ink"
               onClick={() => setIsMenuOpen(false)}
               aria-label="Close menu"
             >
-              ×
+              <X size={22} />
             </button>
           </div>
-          <div className="flex-1 overflow-auto p-4">
+          <div className="lm-container flex-1 overflow-auto py-4">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="flex w-full items-center rounded-md py-2 pl-2 pr-4 text-base font-medium leading-[23.5px] hover:bg-white/5"
+                className="flex min-h-[48px] items-center border-b border-edge-soft text-base font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {link.label}
               </a>
             ))}
           </div>
-          <div className="flex gap-4 border-t border-line p-4">
-            <a href={DRIVE_WHATSAPP_URL} className="lm-btn lm-btn-secondary h-8 w-1/2 text-sm">
-              Drive with LiftMate
+          <div className="lm-container grid grid-cols-2 gap-3 border-t border-edge-soft py-4">
+            <a href={DRIVE_WHATSAPP_URL} className="lm-btn">
+              Drive with liftmate
             </a>
-            <a href={BOOK_WHATSAPP_URL} className="lm-btn lm-btn-primary h-8 w-1/2 text-sm">
+            <a href={BOOK_WHATSAPP_URL} className="lm-btn lm-btn-primary">
               Book a lift
             </a>
           </div>

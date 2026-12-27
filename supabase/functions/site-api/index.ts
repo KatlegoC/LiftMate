@@ -225,6 +225,23 @@ async function payStatus(services: Services, url: URL) {
   return respond({ paid, waNumber: settings.waNumber });
 }
 
+const PUBLIC_PRICING_KEYS: Record<string, number> = {
+  booking_fee_cents: 3000,
+  no_show_driver_amount_cents: 10000,
+  rider_cancel_full_refund_hours: 24,
+  seat_hold_minutes: 15,
+};
+
+async function publicPricing(services: Services) {
+  const { data } = await services.supabase.from('config').select('key, value').in('key', Object.keys(PUBLIC_PRICING_KEYS));
+  const pricing = { ...PUBLIC_PRICING_KEYS };
+  for (const row of data || []) {
+    const value = Number(row.value);
+    if (Number.isFinite(value)) pricing[row.key] = value;
+  }
+  return json(pricing, 200, { ...CORS, 'Cache-Control': 'public, max-age=300' });
+}
+
 async function adminMoney(services: Services) {
   const { supabase, provider } = services;
   if (!provider) return respond({ error: 'Paystack is not configured' }, 503);
@@ -307,6 +324,10 @@ Deno.serve(async (req) => {
 
   if (req.method === 'GET' && path === '/api/pay/status') {
     return payStatus(services, url);
+  }
+
+  if (req.method === 'GET' && path === '/api/pay/pricing') {
+    return publicPricing(services);
   }
 
   if (path.startsWith('/api/admin/')) {
