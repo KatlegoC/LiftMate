@@ -1,417 +1,222 @@
-import { useState, useEffect } from 'react';
-import { MapPin, Calendar, Clock, Users, Car, Search, Filter, UserPlus, Phone, User } from 'lucide-react';
-import { supabase, RidePost } from '../lib/supabase';
-import PostRideForm from './PostRideForm';
+import { useEffect, useMemo, useState } from 'react';
+import { Calendar, Car, Clock, MapPin, Search, Users } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 import { BOOK_WHATSAPP_URL } from '../lib/whatsapp';
 
-interface Ride extends RidePost {
+type Ride = {
   id: string;
+  driver_name: string;
+  pickup_location: string;
+  pickup_area: string | null;
+  dropoff_location: string;
+  dropoff_area: string | null;
+  departure_date: string;
+  departure_time: string;
+  seats_available: number | null;
+  price_per_seat: number | null;
+  vehicle: string | null;
+  comments: string | null;
+};
+
+const PUBLIC_COLUMNS =
+  'id, driver_name, pickup_location, pickup_area, dropoff_location, dropoff_area, departure_date, departure_time, seats_available, price_per_seat, vehicle, comments, ride_type, post_type';
+
+function todayInSouthAfrica() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(new Date());
 }
 
-interface AvailableRidesProps {
-  refreshTrigger?: number;
+function formatDate(value: string) {
+  return new Date(`${value}T12:00:00`).toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
-export const AvailableRides: React.FC<AvailableRidesProps> = ({ refreshTrigger }) => {
+function town(value: string) {
+  return value.split(',')[0].trim();
+}
+
+function RideCard({ ride }: { ride: Ride }) {
+  return (
+    <a
+      href={BOOK_WHATSAPP_URL}
+      className="group flex flex-col overflow-hidden rounded-[10.7px] border border-line bg-white transition-shadow hover:shadow-[0_4px_6px_-1px_#0000000d,0_2px_4px_-2px_#0000000d]"
+    >
+      <div className="flex flex-1 flex-col gap-2.5 px-6 py-5">
+        <span className="flex h-5 w-5 items-center justify-center text-brand">
+          <MapPin size={18} />
+        </span>
+        <h4 className="m-0 font-heading text-sm font-medium leading-5">
+          {town(ride.pickup_location)} <span className="text-muted">→</span> {town(ride.dropoff_location)}
+        </h4>
+        <div className="grid gap-1 text-sm leading-5 text-muted">
+          <span className="flex items-center gap-2">
+            <Calendar size={14} /> {formatDate(ride.departure_date)}
+            <Clock size={14} className="ml-2" /> {ride.departure_time.slice(0, 5)}
+          </span>
+          {ride.vehicle && (
+            <span className="flex items-center gap-2">
+              <Car size={14} /> {ride.vehicle} · {ride.driver_name.split(' ')[0]}
+            </span>
+          )}
+          {ride.seats_available ? (
+            <span className="flex items-center gap-2">
+              <Users size={14} /> {ride.seats_available} {ride.seats_available === 1 ? 'seat' : 'seats'} left
+            </span>
+          ) : null}
+        </div>
+        {ride.comments && <p className="m-0 line-clamp-2 text-sm leading-5 text-muted">{ride.comments}</p>}
+      </div>
+      <div className="flex items-center justify-between border-t border-line px-6 py-3 text-sm">
+        {ride.price_per_seat ? (
+          <span className="font-medium">
+            R{Number(ride.price_per_seat).toFixed(0)} <span className="font-book text-muted">per seat</span>
+          </span>
+        ) : (
+          <span className="text-muted">Fuel share on WhatsApp</span>
+        )}
+        <span className="font-medium text-brand transition-transform group-hover:translate-x-0.5">Book →</span>
+      </div>
+    </a>
+  );
+}
+
+function EmptyState() {
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      {[0, 1].map((index) => (
+        <div key={index} className="flex flex-col overflow-hidden rounded-[10.7px] border border-line bg-white">
+          <div className="flex flex-col gap-2.5 px-6 py-5">
+            <MapPin size={18} className="text-brand" />
+            <h4 className="m-0 font-heading text-sm font-medium leading-5">
+              {index === 0 ? 'No trips listed for the next few days' : 'Driving somewhere soon?'}
+            </h4>
+            <p className="m-0 text-sm leading-5 text-muted">
+              {index === 0
+                ? "Tell LiftMate where you're going on WhatsApp and we'll show you drivers as they post."
+                : 'Post your trip on WhatsApp and riders on your route can book your empty seats.'}
+            </p>
+          </div>
+          <div className="flex flex-1 items-end justify-center overflow-hidden px-6 pt-4">
+            <div className="-mb-[10%] w-full overflow-hidden rounded-t-[10.7px] border border-b-0 border-black/10 shadow-[0_10px_15px_-3px_#0000001a,0_4px_6px_-4px_#0000001a]">
+              <div className="flex items-center gap-1.5 border-b border-line bg-white px-3 py-2.5">
+                {[0, 1, 2].map((dot) => (
+                  <i key={dot} className="h-2.5 w-2.5 rounded-full bg-[#696969]/30" />
+                ))}
+              </div>
+              <div className="grid h-[180px] grid-cols-3 gap-2 bg-canvas p-3">
+                {Array.from({ length: 6 }, (_, cell) => (
+                  <div key={cell} className={`rounded-[5.3px] ${cell % 3 === index ? 'bg-brand-soft' : 'bg-black/[0.04]'}`} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export const AvailableRides: React.FC = () => {
   const [rides, setRides] = useState<Ride[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterType, setFilterType] = useState<'all' | 'passengers' | 'parcel'>('all');
-  const [filterRideType, setFilterRideType] = useState<'all' | 'offer' | 'request'>('all');
-  const [filteredRides, setFilteredRides] = useState<Ride[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [isRequestFormOpen, setIsRequestFormOpen] = useState(false);
-  const [cityCounts, setCityCounts] = useState<Record<string, number>>({});
 
-  // Fetch rides from Supabase
   useEffect(() => {
-    fetchRides();
-  }, [refreshTrigger]);
-
-  const fetchRides = async () => {
-    try {
-      setIsLoading(true);
-      const { data, error } = await supabase
-        .from('rides')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        console.error('Error fetching rides:', error);
-        return;
-      }
-
-      if (data) {
-        const ridesData = data as Ride[];
-        setRides(ridesData);
-        
-        // Calculate city counts
-        const counts: Record<string, number> = {};
-        ridesData.forEach(ride => {
-          const pickupCity = ride.pickup_location.split(',')[0].trim();
-          const dropoffCity = ride.dropoff_location.split(',')[0].trim();
-          counts[pickupCity] = (counts[pickupCity] || 0) + 1;
-          counts[dropoffCity] = (counts[dropoffCity] || 0) + 1;
-        });
-        setCityCounts(counts);
-      }
-    } catch (error) {
-      console.error('Error:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Filter rides
-  useEffect(() => {
-    let filtered = rides;
-
-    // Filter by ride type (offer/request)
-    if (filterRideType !== 'all') {
-      filtered = filtered.filter(ride => ride.ride_type === filterRideType);
-    }
-
-    // Filter by post type (passengers/parcel)
-    if (filterType !== 'all') {
-      filtered = filtered.filter(ride => ride.post_type === filterType);
-    }
-
-    // Filter by search query
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
-      filtered = filtered.filter(ride => {
-        const pickupDisplay = ride.pickup_area
-          ? `${ride.pickup_location} - ${ride.pickup_area}`
-          : ride.pickup_location;
-        const dropoffDisplay = ride.dropoff_area
-          ? `${ride.dropoff_location} - ${ride.dropoff_area}`
-          : ride.dropoff_location;
-
-        return (
-          pickupDisplay.toLowerCase().includes(query) ||
-          dropoffDisplay.toLowerCase().includes(query) ||
-          (ride.vehicle && ride.vehicle.toLowerCase().includes(query)) ||
-          ride.driver_name.toLowerCase().includes(query)
-        );
+    supabase
+      .from('rides')
+      .select(PUBLIC_COLUMNS)
+      .gte('departure_date', todayInSouthAfrica())
+      .order('departure_date', { ascending: true })
+      .order('departure_time', { ascending: true })
+      .then(({ data, error }) => {
+        if (error) console.error('Error fetching rides:', error);
+        const rows = (data ?? []) as (Ride & { ride_type: string | null; post_type: string | null })[];
+        setRides(rows.filter((ride) => ride.ride_type !== 'request' && ride.post_type !== 'parcel'));
+        setIsLoading(false);
       });
-    }
+  }, []);
 
-    setFilteredRides(filtered);
-  }, [rides, searchQuery, filterType, filterRideType]);
+  const cities = useMemo(() => {
+    const counts: Record<string, number> = {};
+    rides.forEach((ride) => {
+      for (const name of [town(ride.pickup_location), town(ride.dropoff_location)]) counts[name] = (counts[name] || 0) + 1;
+    });
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  }, [rides]);
 
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value);
-  };
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-ZA', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
-  };
-
-  const handleContact = (_ride: Ride) => {
-    window.open(BOOK_WHATSAPP_URL, '_blank');
-  };
-
-  const handleRequestSuccess = () => {
-    fetchRides();
-    setIsRequestFormOpen(false);
-  };
-
-  // Get unique cities with counts
-  const citiesWithTrips = Object.entries(cityCounts)
-    .filter(([_, count]) => count > 0)
-    .sort((a, b) => b[1] - a[1]);
+  const filtered = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return rides;
+    return rides.filter((ride) =>
+      [ride.pickup_location, ride.pickup_area, ride.dropoff_location, ride.dropoff_area, ride.vehicle]
+        .filter(Boolean)
+        .some((value) => String(value).toLowerCase().includes(query)),
+    );
+  }, [rides, searchQuery]);
 
   return (
-    <section id="find-ride" className="py-20 bg-gradient-to-br from-emerald-50 to-white">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Find Your Ride
-          </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-6">
-            Browse available rides and connect with drivers traveling your route.
-          </p>
-          
-          {/* Post Ride Request Button */}
-          <button
-            onClick={() => setIsRequestFormOpen(true)}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md"
-          >
-            <UserPlus size={20} />
-            Request a Ride
-          </button>
+    <section id="find-ride" aria-label="Trips" className="scroll-mt-16 border-b border-line">
+      <div className="mx-auto flex max-w-site flex-col gap-10 px-6 py-24 md:gap-16 md:px-12 lg:px-24">
+        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <h3 className="lm-section-title m-0">
+            Trips leaving soon
+            <br />
+            <strong>from drivers on your route</strong>
+          </h3>
+          <a href={BOOK_WHATSAPP_URL} className="text-sm leading-5 text-subtle underline hover:text-ink">
+            Ask for a route on WhatsApp
+          </a>
         </div>
 
-        {/* City Capsules */}
-        {citiesWithTrips.length > 0 && (
-          <div className="mb-8">
-            <div className="flex flex-wrap gap-3">
-              {citiesWithTrips.map(([city, count]) => (
-                <button
-                  key={city}
-                  onClick={() => setSearchQuery(city)}
-                  className="flex items-center gap-2 px-4 py-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-full text-sm font-semibold text-emerald-800 hover:border-emerald-500 transition-all"
-                >
-                  <MapPin size={16} className="text-emerald-700" />
-                  <span>{city}</span>
-                  <span className="flex items-center justify-center w-6 h-6 bg-emerald-700 text-white rounded-full text-xs font-bold">
-                    {count}
-                  </span>
-                </button>
+        <div className="flex flex-col gap-6">
+          {rides.length > 0 && (
+            <div className="flex flex-col gap-3 md:flex-row md:items-center">
+              <label className="relative block md:w-80">
+                <span className="sr-only">Search trips</span>
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+                <input
+                  type="search"
+                  placeholder="Search a town or area"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  className="lm-input h-[38px] pl-9 text-sm"
+                />
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {cities.map(([city, count]) => (
+                  <button
+                    key={city}
+                    type="button"
+                    aria-pressed={searchQuery === city}
+                    onClick={() => setSearchQuery(searchQuery === city ? '' : city)}
+                    className="lm-pill md:px-4 md:py-1.5"
+                  >
+                    {city} <span className="ml-1 text-muted">{count}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {isLoading ? (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {Array.from({ length: 4 }, (_, index) => (
+                <div key={index} className="h-[200px] animate-pulse rounded-[10.7px] border border-line bg-white" />
               ))}
             </div>
-          </div>
-        )}
-
-        {/* Search and Filter Bar */}
-        <div className="mb-8 space-y-4">
-          {/* Search Bar */}
-          <div className="relative">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
-            <input
-              type="text"
-              placeholder="Search by pickup, dropoff, vehicle, or name..."
-              value={searchQuery}
-              onChange={handleSearch}
-              className="w-full pl-12 pr-4 py-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-lg"
-            />
-          </div>
-
-          {/* Filter Buttons */}
-          <div className="flex flex-wrap gap-3">
-            <button
-              onClick={() => setFilterRideType('all')}
-              className={`px-6 py-2 rounded-lg font-semibold transition-colors flex items-center gap-2 ${
-                filterRideType === 'all'
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-white text-gray-700 border-2 border-gray-300 hover:border-emerald-500'
-              }`}
-            >
-              <Filter size={18} />
-              All
-            </button>
-            <button
-              onClick={() => setFilterRideType('offer')}
-              className={`px-6 py-2 rounded-lg font-semibold transition-colors flex items-center gap-2 ${
-                filterRideType === 'offer'
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-white text-gray-700 border-2 border-gray-300 hover:border-emerald-500'
-              }`}
-            >
-              <Car size={18} />
-              Ride Offers
-            </button>
-            <button
-              onClick={() => setFilterRideType('request')}
-              className={`px-6 py-2 rounded-lg font-semibold transition-colors flex items-center gap-2 ${
-                filterRideType === 'request'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-white text-gray-700 border-2 border-gray-300 hover:border-blue-500'
-              }`}
-            >
-              <UserPlus size={18} />
-              Ride Requests
-            </button>
-            <button
-              onClick={() => setFilterType('passengers')}
-              className={`px-6 py-2 rounded-lg font-semibold transition-colors flex items-center gap-2 ${
-                filterType === 'passengers'
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-white text-gray-700 border-2 border-gray-300 hover:border-emerald-500'
-              }`}
-            >
-              <Users size={18} />
-              Passengers
-            </button>
-            <button
-              onClick={() => setFilterType('parcel')}
-              className={`px-6 py-2 rounded-lg font-semibold transition-colors flex items-center gap-2 ${
-                filterType === 'parcel'
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-white text-gray-700 border-2 border-gray-300 hover:border-emerald-500'
-              }`}
-            >
-              <Car size={18} />
-              Parcel
-            </button>
-          </div>
-        </div>
-
-        {/* Results Count */}
-        <div className="mb-6">
-          <p className="text-gray-600">
-            {filteredRides.length} {filteredRides.length === 1 ? 'ride' : 'rides'} {filterRideType === 'all' ? 'available' : filterRideType === 'offer' ? 'offered' : 'requested'}
-          </p>
-        </div>
-
-        {/* Rides List */}
-        <div className="space-y-6">
-          {isLoading ? (
-            <div className="text-center py-12 bg-white rounded-xl border-2 border-gray-200">
-              <p className="text-xl text-gray-600">Loading rides...</p>
-            </div>
-          ) : filteredRides.length === 0 ? (
-            <div className="text-center py-12 bg-white rounded-xl border-2 border-gray-200">
-              <p className="text-xl text-gray-600 mb-2">No rides found</p>
-              <p className="text-gray-500">Try adjusting your search or filters</p>
-            </div>
+          ) : rides.length === 0 ? (
+            <EmptyState />
+          ) : filtered.length === 0 ? (
+            <p className="m-0 rounded-[10.7px] border border-line bg-white px-6 py-10 text-center text-sm text-muted">
+              No trips match “{searchQuery}”. Try another town, or ask LiftMate on WhatsApp.
+            </p>
           ) : (
-            filteredRides.map(ride => (
-              <div
-                key={ride.id}
-                className={`bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow p-6 border-2 ${
-                  ride.ride_type === 'request' ? 'border-blue-200' : 'border-gray-100'
-                }`}
-              >
-                <div className="flex flex-col lg:flex-row gap-6">
-                  {/* Left Side - Route Info */}
-                  <div className="flex-1">
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className="flex-shrink-0">
-                        {ride.selfie_url && (
-                          <img
-                            src={ride.selfie_url}
-                            alt={ride.driver_name}
-                            className="w-12 h-12 rounded-lg object-cover border-2 border-emerald-200"
-                          />
-                        )}
-                        {!ride.selfie_url && (
-                          <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${
-                            ride.post_type === 'passengers' ? 'bg-emerald-100' : 'bg-blue-100'
-                          }`}>
-                            {ride.post_type === 'passengers' ? (
-                              <Users size={24} className="text-emerald-600" />
-                            ) : (
-                              <Car size={24} className="text-blue-600" />
-                            )}
-                          </div>
-                        )}
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2 flex-wrap">
-                          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                            ride.ride_type === 'request'
-                              ? 'bg-blue-100 text-blue-700'
-                              : ride.post_type === 'passengers' 
-                                ? 'bg-emerald-100 text-emerald-700' 
-                                : 'bg-blue-100 text-blue-700'
-                          }`}>
-                            {ride.ride_type === 'request' ? 'Ride Request' : ride.post_type === 'passengers' ? 'Passengers' : 'Parcel Delivery'}
-                          </span>
-                        </div>
-                        <div className="space-y-2">
-                          <div className="flex items-center gap-2 text-gray-900">
-                            <MapPin size={18} className="text-emerald-600 flex-shrink-0" />
-                            <span className="font-semibold">
-                              {ride.pickup_location}
-                              {ride.pickup_area ? ` - ${ride.pickup_area}` : ''}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2 text-gray-600 ml-5">
-                            <span className="text-emerald-600">↓</span>
-                            <span>
-                              {ride.dropoff_location}
-                              {ride.dropoff_area ? ` - ${ride.dropoff_area}` : ''}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Date and Time */}
-                    <div className="grid md:grid-cols-2 gap-4 mb-4">
-                      <div className="flex items-center gap-2 text-gray-700">
-                        <Calendar size={18} className="text-emerald-600" />
-                        <span>{formatDate(ride.departure_date)}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-gray-700">
-                        <Clock size={18} className="text-emerald-600" />
-                        <span>{ride.departure_time}</span>
-                      </div>
-                    </div>
-
-                    {/* Vehicle and Driver Info */}
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 mb-2">
-                      {ride.ride_type === 'offer' && ride.vehicle && (
-                        <div className="flex items-center gap-2">
-                          <Car size={16} className="text-emerald-600" />
-                          <span>{ride.vehicle}</span>
-                        </div>
-                      )}
-                      <div className="flex items-center gap-2">
-                        <User size={16} className="text-emerald-600" />
-                        <span className="font-semibold">{ride.driver_name}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Phone size={16} className="text-emerald-600" />
-                        <span>Book through liftmate WhatsApp</span>
-                      </div>
-                    </div>
-
-                    {/* Comments */}
-                    {ride.comments && (
-                      <div className="mt-4 p-3 bg-gray-50 rounded-lg">
-                        <p className="text-sm text-gray-700">{ride.comments}</p>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Right Side - Pricing and Action */}
-                  <div className="lg:w-48 flex flex-col justify-between">
-                    {ride.post_type === 'passengers' && ride.seats_available && (
-                      <div className="mb-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Users size={18} className="text-emerald-600" />
-                          <span className="text-gray-700 font-semibold">
-                            {ride.seats_available} {ride.seats_available === 1 ? 'seat' : 'seats'} {ride.ride_type === 'request' ? 'needed' : 'available'}
-                          </span>
-                        </div>
-                        {ride.ride_type === 'offer' && ride.price_per_seat && (
-                          <div className="text-2xl font-bold text-emerald-600">
-                            R{ride.price_per_seat}
-                            <span className="text-sm font-normal text-gray-600">/seat</span>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                    {ride.post_type === 'parcel' && (
-                      <div className="mb-4">
-                        <div className="text-lg font-semibold text-gray-700">
-                          Parcel {ride.ride_type === 'request' ? 'Request' : 'Delivery'}
-                        </div>
-                        {ride.ride_type === 'offer' && (
-                          <div className="text-sm text-gray-600">
-                            Contact for pricing
-                          </div>
-                        )}
-                      </div>
-                    )}
-                    <button
-                      onClick={() => handleContact(ride)}
-                      className={`w-full px-6 py-3 rounded-lg font-semibold transition-colors ${
-                        ride.ride_type === 'request'
-                          ? 'bg-blue-600 text-white hover:bg-blue-700'
-                          : 'bg-emerald-600 text-white hover:bg-emerald-700'
-                      }`}
-                    >
-                      Book on WhatsApp
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {filtered.map((ride) => (
+                <RideCard key={ride.id} ride={ride} />
+              ))}
+            </div>
           )}
         </div>
       </div>
-
-      {/* Post Ride Request Modal */}
-      <PostRideForm
-        isOpen={isRequestFormOpen}
-        onClose={() => setIsRequestFormOpen(false)}
-        rideType="request"
-        onSuccess={handleRequestSuccess}
-      />
     </section>
   );
 };

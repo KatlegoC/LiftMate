@@ -1,86 +1,109 @@
-import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
 import { LiftMateLogo } from './LiftMateLogo';
+import { BOOK_WHATSAPP_URL, DRIVE_WHATSAPP_URL } from '../lib/whatsapp';
+
+const links = [
+  { href: '/#features', label: 'Features' },
+  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/#find-ride', label: 'Trips' },
+  { href: '/#safety', label: 'Safety' },
+  { href: '/terms', label: 'Terms' },
+];
+
+export function Wordmark() {
+  return (
+    <a href="/" className="flex shrink-0 items-center gap-2" aria-label="LiftMate home">
+      <LiftMateLogo size={26} />
+      <span className="font-heading text-[19px] font-bold tracking-[-0.02em] text-ink">LiftMate</span>
+    </a>
+  );
+}
 
 export const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
   return (
-    <header className="bg-white shadow-md sticky top-0 z-50">
-      <nav className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo - click to go home */}
-          <a href="/" className="flex items-center space-x-3">
-            <LiftMateLogo size={40} />
-            <span className="text-2xl font-bold text-emerald-600">LiftMate</span>
-          </a>
+    <header className="sticky top-0 z-40 h-[65px] border-b border-line bg-canvas/80 backdrop-blur">
+      <nav className="lm-container flex h-16 items-center">
+        <Wordmark />
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <a href="#features" className="text-gray-700 hover:text-emerald-600 transition-colors">
-              Features
-            </a>
-            <a href="#how-it-works" className="text-gray-700 hover:text-emerald-600 transition-colors">
-              How It Works
-            </a>
-            <a href="#safety" className="text-gray-700 hover:text-emerald-600 transition-colors">
-              Safety
-            </a>
+        <div className="ml-8 hidden h-16 items-stretch lg:flex">
+          {links.map((link) => (
             <a
-              href="#whatsapp"
-              className="bg-emerald-600 text-white px-6 py-2 rounded-lg hover:bg-emerald-700 transition-colors"
+              key={link.href}
+              href={link.href}
+              className="flex items-center px-2.5 text-sm font-medium transition-colors duration-200 hover:text-brand"
             >
-              Book on WhatsApp
+              {link.label}
             </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-gray-700"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          ))}
         </div>
 
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 space-y-4">
-            <a
-              href="#features"
-              className="block text-gray-700 hover:text-emerald-600 transition-colors"
+        <div className="ml-auto hidden items-center gap-2 lg:flex">
+          <a href={DRIVE_WHATSAPP_URL} className="lm-btn lm-btn-secondary lm-btn-sm">
+            Drive with LiftMate
+          </a>
+          <a href={BOOK_WHATSAPP_URL} className="lm-btn lm-btn-primary lm-btn-sm">
+            Book a lift
+          </a>
+        </div>
+
+        <button
+          type="button"
+          className="ml-auto flex h-10 w-10 flex-col justify-center gap-[5px] rounded-md px-2 lg:hidden"
+          onClick={() => setIsMenuOpen(true)}
+          aria-label="Open menu"
+          aria-expanded={isMenuOpen}
+        >
+          <span className="h-0.5 w-6 bg-[#737373]" />
+          <span className="h-0.5 w-6 bg-[#737373]" />
+        </button>
+      </nav>
+
+      {isMenuOpen && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden">
+          <div className="flex h-16 shrink-0 items-center justify-between px-6">
+            <Wordmark />
+            <button
+              type="button"
+              className="h-10 w-10 text-3xl font-extralight text-[#777]"
               onClick={() => setIsMenuOpen(false)}
+              aria-label="Close menu"
             >
-              Features
+              ×
+            </button>
+          </div>
+          <div className="flex-1 overflow-auto p-4">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="flex w-full items-center rounded-md py-2 pl-2 pr-4 text-base font-medium leading-[23.5px] hover:bg-neutral-100"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+          <div className="flex gap-4 border-t border-neutral-100 p-4">
+            <a href={DRIVE_WHATSAPP_URL} className="lm-btn lm-btn-secondary h-8 w-1/2 text-sm">
+              Drive with LiftMate
             </a>
-            <a
-              href="#how-it-works"
-              className="block text-gray-700 hover:text-emerald-600 transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              How It Works
-            </a>
-            <a
-              href="#safety"
-              className="block text-gray-700 hover:text-emerald-600 transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Safety
-            </a>
-            <a
-              href="#whatsapp"
-              className="block bg-emerald-600 text-white px-6 py-2 rounded-lg hover:bg-emerald-700 transition-colors w-full text-center"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Book on WhatsApp
+            <a href={BOOK_WHATSAPP_URL} className="lm-btn lm-btn-primary h-8 w-1/2 text-sm">
+              Book a lift
             </a>
           </div>
-        )}
-      </nav>
+        </div>
+      )}
     </header>
   );
 };
 
 export default Header;
-

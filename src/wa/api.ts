@@ -11,7 +11,7 @@ export function getToken() {
 export async function fetchSession() {
   const token = getToken();
   const res = await fetch(waApi(`/api/wa/session?token=${encodeURIComponent(token)}`));
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'This registration link has expired. Reply HI in WhatsApp for a new one.');
   return data as {
     phone: string;
@@ -28,7 +28,7 @@ export async function postForm(path: string, body: Record<string, unknown>) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token: getToken(), ...body }),
   });
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'Could not save');
   return data;
 }

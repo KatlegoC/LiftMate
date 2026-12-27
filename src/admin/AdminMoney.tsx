@@ -14,13 +14,13 @@ type MoneyData = {
 function Table({ title, rows, cols }: { title: string; rows: Row[]; cols: string[] }) {
   return (
     <section className="mt-8">
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <h2 className="m-0 font-heading text-lg font-semibold">{title}</h2>
       <div className="overflow-x-auto">
-        <table className="w-full mt-2 text-sm border-collapse">
+        <table className="mt-2 w-full border-collapse rounded-[10.7px] bg-white text-sm">
           <thead>
             <tr>
               {cols.map((col) => (
-                <th key={col} className="text-left border-b border-emerald-100 p-1.5">{col}</th>
+                <th key={col} className="border-b border-line p-2 text-left font-mono text-xs font-normal uppercase tracking-[1px] text-muted">{col}</th>
               ))}
             </tr>
           </thead>
@@ -28,7 +28,7 @@ function Table({ title, rows, cols }: { title: string; rows: Row[]; cols: string
             {rows.map((row, index) => (
               <tr key={String(row.id ?? index)}>
                 {cols.map((col) => (
-                  <td key={col} className="border-b border-emerald-50 p-1.5">{String(row[col] ?? '')}</td>
+                  <td key={col} className="border-b border-line p-2">{String(row[col] ?? '')}</td>
                 ))}
               </tr>
             ))}
@@ -58,17 +58,17 @@ export function AdminMoneyPage() {
   };
 
   return (
-    <div className="min-h-screen p-8 text-emerald-900">
-      <h1 className="text-2xl font-bold">liftmate money</h1>
-      <p className="mt-2">Enter the admin token to load balances, payments, refunds, and payouts.</p>
+    <div className="mx-auto min-h-screen max-w-site bg-canvas p-8 text-ink">
+      <h1 className="m-0 font-heading text-3xl font-semibold">LiftMate money</h1>
+      <p className="m-0 mt-2 text-sm text-muted">Enter the admin token to load balances, payments, refunds, and payouts.</p>
       <form onSubmit={load} className="mt-3 flex gap-2">
-        <input name="token" type="password" placeholder="Admin token" className="border border-gray-300 rounded px-2 py-1.5" />
-        <button type="submit" className="bg-emerald-600 text-white rounded px-3 py-1.5">Load</button>
+        <input name="token" type="password" placeholder="Admin token" className="lm-input h-[38px] max-w-xs text-sm" />
+        <button type="submit" className="lm-btn lm-btn-primary">Load</button>
       </form>
       {error ? <p className="mt-3 text-red-700">{error}</p> : null}
       {data ? (
         <>
-          <pre className="mt-4 text-sm">{JSON.stringify(data.balance, null, 2)}</pre>
+          <pre className="mt-4 rounded-[10.7px] border border-line bg-white p-4 font-mono text-sm">{JSON.stringify(data.balance, null, 2)}</pre>
           <Table title="Payments" rows={data.payments} cols={['reference', 'amount_cents', 'status', 'channel', 'card_last4']} />
           <Table title="Refunds" rows={data.refunds} cols={['id', 'amount_cents', 'status', 'reason']} />
           <Table title="Payouts" rows={data.payouts} cols={['reference', 'amount_cents', 'status', 'reason', 'failure_reason']} />

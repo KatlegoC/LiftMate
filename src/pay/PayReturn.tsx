@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { waApi } from '../wa/api';
+import { LiftMateLogo } from '../components/LiftMateLogo';
 
 const DEFAULT_WA_NUMBER = '27792591271';
 
@@ -22,26 +23,34 @@ export function PayReturnPage() {
     : 'If you completed payment, open the LiftMate chat. The seat is confirmed only after Paystack reports the payment.';
 
   return (
-    <div className="min-h-screen bg-emerald-50 text-emerald-950 px-4">
-      <main className="max-w-md mx-auto pt-[12vh]">
-        <div className="bg-white rounded-3xl p-8 shadow-lg shadow-emerald-900/5">
-          <p className="text-sm">liftmate</p>
-          {status ? (
-            <>
-              <h1 className="text-2xl font-bold mt-2">{title}</h1>
-              <p className="mt-3 text-gray-700">{detail}</p>
-              <a
-                className="inline-block mt-5 bg-emerald-600 text-white rounded-full px-5 py-3 font-semibold"
-                href={`https://wa.me/${status.waNumber}`}
-              >
-                Back to WhatsApp
-              </a>
-            </>
-          ) : (
-            <p className="mt-3 text-gray-700">Checking your payment…</p>
-          )}
+    <div className="flex min-h-screen flex-col bg-canvas px-4 text-ink">
+      <main className="mx-auto w-full max-w-md flex-1 pt-[12vh]">
+        <div className="lm-card">
+          <div className="lm-card-panel p-8">
+            <div className="flex items-center gap-2">
+              <LiftMateLogo size={24} />
+              <span className="font-heading text-base font-bold tracking-[-0.02em]">LiftMate</span>
+            </div>
+            {status ? (
+              <>
+                {paid ? (
+                  <span className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-brand-light bg-brand-soft px-3 py-1 font-mono text-xs text-brand">
+                    PAID
+                  </span>
+                ) : null}
+                <h1 className="m-0 mt-4 font-heading text-2xl font-semibold leading-[1.2]">{title}</h1>
+                <p className="m-0 mt-3 text-sm leading-6 text-muted">{detail}</p>
+                <a className="lm-btn lm-btn-primary mt-6" href={`https://wa.me/${status.waNumber}`}>
+                  Back to WhatsApp
+                </a>
+              </>
+            ) : (
+              <p className="m-0 mt-6 text-sm text-muted">Checking your payment…</p>
+            )}
+          </div>
         </div>
       </main>
+      <p className="m-0 py-8 text-center text-xs text-muted">LiftMate is operated by KT Technologies (Pty) Ltd.</p>
     </div>
   );
 }

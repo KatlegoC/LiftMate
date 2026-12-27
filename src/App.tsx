@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -7,44 +6,27 @@ import Safety from './components/Safety';
 import Terms from './components/Terms';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
-import PostRideForm from './components/PostRideForm';
 import AvailableRides from './components/AvailableRides';
 import { WhatsAppFormRoute } from './wa/WhatsAppForms';
-import { WhatsAppEntry } from './components/WhatsAppEntry';
 import { PayReturnPage } from './pay/PayReturn';
 import { AdminMoneyPage } from './admin/AdminMoney';
 
 function App() {
-  const [isPostRideFormOpen, setIsPostRideFormOpen] = useState(false);
-  const [refreshRides, setRefreshRides] = useState(0);
+  const path = window.location.pathname;
 
-  const isTermsPage = window.location.pathname === '/terms';
-  const isWhatsAppForm = window.location.pathname.startsWith('/wa/');
-
-  if (isWhatsAppForm) {
+  if (path.startsWith('/wa/')) {
     return <WhatsAppFormRoute />;
   }
 
-  if (window.location.pathname === '/pay/return') {
+  if (path === '/pay/return') {
     return <PayReturnPage />;
   }
 
-  if (window.location.pathname === '/admin/money') {
+  if (path === '/admin/money') {
     return <AdminMoneyPage />;
   }
 
-  const scrollToFindRide = () => {
-    const element = document.getElementById('find-ride');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const handlePostRideSuccess = () => {
-    setRefreshRides(prev => prev + 1);
-  };
-
-  if (isTermsPage) {
+  if (path === '/terms') {
     return (
       <div className="min-h-screen">
         <Header />
@@ -60,30 +42,16 @@ function App() {
     <div className="min-h-screen">
       <Header />
       <main>
-        <Hero 
-          onPostRide={() => setIsPostRideFormOpen(true)}
-          onFindRide={scrollToFindRide}
-        />
-        <WhatsAppEntry />
-        <AvailableRides refreshTrigger={refreshRides} />
+        <Hero />
         <Features />
         <HowItWorks />
+        <AvailableRides />
         <Safety />
-        <CTA 
-          onPostRide={() => setIsPostRideFormOpen(true)}
-          onFindRide={scrollToFindRide}
-        />
+        <CTA />
       </main>
       <Footer />
-      <PostRideForm 
-        isOpen={isPostRideFormOpen} 
-        onClose={() => setIsPostRideFormOpen(false)}
-        rideType="offer"
-        onSuccess={handlePostRideSuccess}
-      />
     </div>
   );
 }
 
 export default App;
-
