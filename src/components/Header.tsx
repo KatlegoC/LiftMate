@@ -68,12 +68,12 @@ export const Header: React.FC = () => {
       </nav>
 
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden">
+        <div className="fixed inset-0 z-50 flex flex-col bg-surface lg:hidden">
           <div className="flex h-16 shrink-0 items-center justify-between px-6">
             <Wordmark />
             <button
               type="button"
-              className="h-10 w-10 text-3xl font-extralight text-[#777]"
+              className="h-10 w-10 text-3xl font-extralight text-[#8a8a8a]"
               onClick={() => setIsMenuOpen(false)}
               aria-label="Close menu"
             >
@@ -85,14 +85,14 @@ export const Header: React.FC = () => {
               <a
                 key={link.href}
                 href={link.href}
-                className="flex w-full items-center rounded-md py-2 pl-2 pr-4 text-base font-medium leading-[23.5px] hover:bg-neutral-100"
+                className="flex w-full items-center rounded-md py-2 pl-2 pr-4 text-base font-medium leading-[23.5px] hover:bg-white/5"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {link.label}
               </a>
             ))}
           </div>
-          <div className="flex gap-4 border-t border-neutral-100 p-4">
+          <div className="flex gap-4 border-t border-line p-4">
             <a href={DRIVE_WHATSAPP_URL} className="lm-btn lm-btn-secondary h-8 w-1/2 text-sm">
               Drive with LiftMate
             </a>

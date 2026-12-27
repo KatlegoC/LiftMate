@@ -13,7 +13,7 @@ function Qr({ value, label }: { value: string; label: string }) {
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="rounded-[12px] border border-line bg-white p-2 shadow-[0_1px_3px_#0000000a]">
+      <div className="rounded-[12px] border border-line bg-surface p-2 shadow-[0_1px_3px_#0000000a]">
         {src ? <img src={src} alt={`${label} QR code`} className="h-24 w-24" /> : <div className="h-24 w-24" />}
       </div>
       <span className="text-xs text-muted">{label}</span>

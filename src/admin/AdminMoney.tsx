@@ -16,7 +16,7 @@ function Table({ title, rows, cols }: { title: string; rows: Row[]; cols: string
     <section className="mt-8">
       <h2 className="m-0 font-heading text-lg font-semibold">{title}</h2>
       <div className="overflow-x-auto">
-        <table className="mt-2 w-full border-collapse rounded-[10.7px] bg-white text-sm">
+        <table className="mt-2 w-full border-collapse rounded-[10.7px] bg-surface text-sm">
           <thead>
             <tr>
               {cols.map((col) => (
@@ -65,10 +65,10 @@ export function AdminMoneyPage() {
         <input name="token" type="password" placeholder="Admin token" className="lm-input h-[38px] max-w-xs text-sm" />
         <button type="submit" className="lm-btn lm-btn-primary">Load</button>
       </form>
-      {error ? <p className="mt-3 text-red-700">{error}</p> : null}
+      {error ? <p className="mt-3 text-red-400">{error}</p> : null}
       {data ? (
         <>
-          <pre className="mt-4 rounded-[10.7px] border border-line bg-white p-4 font-mono text-sm">{JSON.stringify(data.balance, null, 2)}</pre>
+          <pre className="mt-4 rounded-[10.7px] border border-line bg-surface p-4 font-mono text-sm">{JSON.stringify(data.balance, null, 2)}</pre>
           <Table title="Payments" rows={data.payments} cols={['reference', 'amount_cents', 'status', 'channel', 'card_last4']} />
           <Table title="Refunds" rows={data.refunds} cols={['id', 'amount_cents', 'status', 'reason']} />
           <Table title="Payouts" rows={data.payouts} cols={['reference', 'amount_cents', 'status', 'reason', 'failure_reason']} />

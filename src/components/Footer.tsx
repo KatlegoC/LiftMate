@@ -46,11 +46,11 @@ function Tick() {
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-canvas">
-      <div className="relative after:block after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#e6e6e6] after:to-transparent">
+      <div className="relative after:block after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#2e2e2e] after:to-transparent">
         <div className="lm-container grid grid-cols-2 gap-8 py-6 text-sm leading-5 md:flex md:items-center md:justify-center md:gap-16 md:py-10 xl:gap-28">
           <p className="m-0 flex flex-col gap-2 md:flex-row md:whitespace-nowrap">
             Your safety comes first.
-            <a href="/#safety" className="text-[#00834b] hover:underline">
+            <a href="/#safety" className="text-brand hover:underline">
               More on safety
             </a>
           </p>
@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
               <p className="m-0 text-sm leading-5 text-muted">Lift sharing between South African cities, booked on WhatsApp.</p>
               <a
                 href={BOOK_WHATSAPP_URL}
-                className="w-fit rounded-[7px] bg-brand px-2.5 py-1 text-xs font-medium leading-4 text-white shadow-[0_0_0_1px_#0001,0_1px_2px_#0001] hover:bg-[#096c43]"
+                className="w-fit rounded-[7px] bg-brand-solid px-2.5 py-1 text-xs font-medium leading-4 text-white shadow-[0_0_0_1px_#0001,0_1px_2px_#0001] hover:bg-brand-solid-hover"
               >
                 Chat to LiftMate
               </a>
@@ -97,7 +97,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-32 flex flex-col gap-2 border-t border-[#e6e6e6] pt-8 text-xs leading-4 text-muted md:flex-row md:justify-between">
+        <div className="mt-32 flex flex-col gap-2 border-t border-[#2e2e2e] pt-8 text-xs leading-4 text-muted md:flex-row md:justify-between">
           <small className="text-xs">
             © {new Date().getFullYear()} LiftMate. LiftMate is operated by KT Technologies (Pty) Ltd, registration number 2026/836352/07.
           </small>

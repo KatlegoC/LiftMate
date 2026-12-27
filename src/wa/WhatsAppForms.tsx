@@ -5,7 +5,7 @@ function Shell({ title, step, children }: { title: string; step: string; childre
   return (
     <div className="min-h-screen bg-canvas text-ink">
       <header className="sticky top-0 z-10 grid h-14 grid-cols-[32px_1fr_auto] items-center border-b border-line bg-canvas/80 px-4 backdrop-blur">
-        <button type="button" className="text-2xl font-extralight text-[#777]" onClick={() => window.close()} aria-label="Close">×</button>
+        <button type="button" className="text-2xl font-extralight text-[#8a8a8a]" onClick={() => window.close()} aria-label="Close">×</button>
         <h1 className="m-0 text-center font-heading text-base font-semibold">{title}</h1>
         <span className="lm-label">{step}</span>
       </header>
@@ -35,7 +35,7 @@ function Field({ label, children, help }: { label: string; children: ReactNode; 
 const inputClass = 'lm-input';
 const buttonClass = 'lm-btn lm-btn-primary mt-6 h-11 w-full text-[15px] disabled:opacity-60';
 const choiceClass =
-  'inline-flex cursor-pointer items-center rounded-full border border-line bg-canvas px-3 py-2 text-sm transition-colors hover:border-muted has-[:checked]:border-ink has-[:checked]:bg-white [&_input]:accent-[#0e7e4e]';
+  'inline-flex cursor-pointer items-center rounded-full border border-line bg-canvas px-3 py-2 text-sm transition-colors hover:border-muted has-[:checked]:border-ink has-[:checked]:bg-surface [&_input]:accent-[#3ecf8e]';
 const stepperClass = 'lm-btn lm-btn-secondary h-10 w-10 rounded-full p-0 text-lg';
 
 function Done({ title, body }: { title: string; body: string }) {
@@ -76,7 +76,7 @@ export function RiderDetailsPage() {
 
   return (
     <Shell title="Your details" step="1 of 2">
-      {error ? <p className="m-0 mt-4 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="m-0 mt-4 text-sm text-red-400">{error}</p> : null}
       {done ? <Done title="Details saved." body="Return to WhatsApp and reply HI to verify your ID." /> : null}
       {session && !done ? (
         <form onSubmit={onSubmit}>
@@ -111,7 +111,7 @@ export function RiderDetailsPage() {
             <input className={inputClass} name="emergency_phone" placeholder="+27" required />
           </Field>
           <button className={buttonClass} type="submit">Continue</button>
-          {formError ? <p className="m-0 mt-3 text-sm text-red-700">{formError}</p> : null}
+          {formError ? <p className="m-0 mt-3 text-sm text-red-400">{formError}</p> : null}
         </form>
       ) : null}
     </Shell>
@@ -137,7 +137,7 @@ export function VerifyIdPage({ role }: { role: 'rider' | 'driver' }) {
 
   return (
     <Shell title={driver ? "Verify it's you" : 'Verify my ID'} step={driver ? '2 of 3' : '2 of 2'}>
-      {error ? <p className="m-0 mt-4 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="m-0 mt-4 text-sm text-red-400">{error}</p> : null}
       {done ? <Done title="You're verified." body="Return to WhatsApp and reply HI to continue." /> : null}
       {session && !done ? (
         <form onSubmit={onSubmit}>
@@ -166,7 +166,7 @@ export function VerifyIdPage({ role }: { role: 'rider' | 'driver' }) {
             </Field>
           ) : null}
           <button className={buttonClass} type="submit">{driver ? 'Take selfie' : 'Continue'}</button>
-          {formError ? <p className="m-0 mt-3 text-sm text-red-700">{formError}</p> : null}
+          {formError ? <p className="m-0 mt-3 text-sm text-red-400">{formError}</p> : null}
         </form>
       ) : null}
     </Shell>
@@ -192,7 +192,7 @@ export function DriverCarPage() {
 
   return (
     <Shell title="Your car" step="1 of 3">
-      {error ? <p className="m-0 mt-4 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="m-0 mt-4 text-sm text-red-400">{error}</p> : null}
       {done ? <Done title="Car saved." body="Return to WhatsApp and reply HI to verify your ID, selfie and licence." /> : null}
       {session && !done ? (
         <form onSubmit={onSubmit}>
@@ -234,7 +234,7 @@ export function DriverCarPage() {
             <input className={inputClass} name="disc" type="file" accept="image/*" capture="environment" required />
           </Field>
           <button className={buttonClass} type="submit">Continue</button>
-          {formError ? <p className="m-0 mt-3 text-sm text-red-700">{formError}</p> : null}
+          {formError ? <p className="m-0 mt-3 text-sm text-red-400">{formError}</p> : null}
         </form>
       ) : null}
     </Shell>
@@ -259,7 +259,7 @@ export function DriverPayoutPage() {
 
   return (
     <Shell title="Payout account" step="3 of 3">
-      {error ? <p className="m-0 mt-4 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="m-0 mt-4 text-sm text-red-400">{error}</p> : null}
       {done ? <Done title="Payout account saved." body="Return to WhatsApp and reply HI. You are approved to drive." /> : null}
       {session && !done ? (
         <form onSubmit={onSubmit}>
@@ -278,7 +278,7 @@ export function DriverPayoutPage() {
           </fieldset>
           <Field label="Account number"><input className={inputClass} name="account_number" required /></Field>
           <button className={buttonClass} type="submit">Submit for review</button>
-          {formError ? <p className="m-0 mt-3 text-sm text-red-700">{formError}</p> : null}
+          {formError ? <p className="m-0 mt-3 text-sm text-red-400">{formError}</p> : null}
         </form>
       ) : null}
     </Shell>
@@ -310,7 +310,7 @@ export function PostTripPage() {
 
   return (
     <Shell title="Post a trip" step="Driver">
-      {error ? <p className="m-0 mt-4 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="m-0 mt-4 text-sm text-red-400">{error}</p> : null}
       {done ? <Done title="Your trip is live." body="Close this page. We've sent the details to you in WhatsApp." /> : null}
       {session && !done ? (
         <form onSubmit={onSubmit}>
@@ -341,7 +341,7 @@ export function PostTripPage() {
             <textarea className={inputClass} name="comments" rows={3} maxLength={500} placeholder="e.g. One stop in Bloemfontein, no smoking" />
           </Field>
           <button className={buttonClass} type="submit" disabled={saving}>{saving ? 'Posting…' : 'Post trip'}</button>
-          {formError ? <p className="m-0 mt-3 text-sm text-red-700">{formError}</p> : null}
+          {formError ? <p className="m-0 mt-3 text-sm text-red-400">{formError}</p> : null}
         </form>
       ) : null}
     </Shell>

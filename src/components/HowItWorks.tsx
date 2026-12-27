@@ -57,8 +57,8 @@ const demos: { id: string; label: string; steps: [string, string][]; chat: Bubbl
 
 function Chat({ chat }: { chat: Bubble[] }) {
   return (
-    <div className="flex h-full flex-col bg-[#f7f7f7]">
-      <div className="flex items-center gap-2 border-b border-line bg-white px-4 py-3">
+    <div className="flex h-full flex-col bg-[#141414]">
+      <div className="flex items-center gap-2 border-b border-line bg-surface px-4 py-3">
         <LiftMateLogo size={28} />
         <div>
           <p className="m-0 text-sm font-medium leading-4">LiftMate</p>
@@ -75,7 +75,7 @@ function Chat({ chat }: { chat: Bubble[] }) {
             className={`max-w-[85%] rounded-[12px] px-3 py-2 ${
               bubble.from === 'me'
                 ? 'self-end rounded-br-sm bg-brand-soft text-ink'
-                : 'self-start rounded-bl-sm border border-line bg-white text-subtle'
+                : 'self-start rounded-bl-sm border border-line bg-surface text-subtle'
             }`}
           >
             {bubble.text}
@@ -135,7 +135,7 @@ export const HowItWorks: React.FC = () => {
             id="how-it-works-demo"
             role="tabpanel"
             aria-labelledby={`tab-${demo.id}`}
-            className="grid overflow-hidden rounded-[10.7px] border border-line bg-white pb-16 md:aspect-[16/9] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:pb-0"
+            className="grid overflow-hidden rounded-[10.7px] border border-line bg-surface pb-16 md:aspect-[16/9] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:pb-0"
           >
             <AnimatePresence mode="wait">
               <motion.ol
