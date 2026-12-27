@@ -114,7 +114,12 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 pt-8 mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm">
-            <p>© 2024 LiftMate. All rights reserved.</p>
+            <div className="text-center md:text-left">
+              <p>© {new Date().getFullYear()} LiftMate. All rights reserved.</p>
+              <p className="text-gray-500 mt-1">
+                LiftMate is operated by KT Technologies (Pty) Ltd, registration number 2026/836352/07.
+              </p>
+            </div>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <span className="text-gray-500">Privacy Policy (coming soon)</span>
               <a href="/terms" className="hover:text-emerald-500 transition-colors">

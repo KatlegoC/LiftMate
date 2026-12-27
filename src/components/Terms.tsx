@@ -5,7 +5,10 @@ export const Terms: React.FC = () => {
     <section id="terms" className="py-20 bg-white border-t border-gray-100">
       <div className="container mx-auto px-4 max-w-4xl">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">LiftMate Terms of Service</h2>
-        <p className="text-sm text-gray-500 mb-8">Last updated: 15 December 2025</p>
+        <p className="text-sm text-gray-500 mb-2">Last updated: 15 December 2025</p>
+        <p className="text-sm text-gray-500 mb-8">
+          LiftMate is operated by KT Technologies (Pty) Ltd, registration number 2026/836352/07.
+        </p>
 
         <div className="space-y-6 text-sm md:text-base text-gray-700 leading-relaxed">
           <p>
