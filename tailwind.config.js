@@ -67,8 +67,10 @@ export default {
         'lm-marquee': { to: { transform: 'translateX(-50%)' } },
         'lm-float': { '50%': { transform: 'translateY(-4px)' } },
         'lm-pulse': { '50%': { opacity: '0.5' } },
+        'lm-fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
       },
       animation: {
+        'lm-fade-in': 'lm-fade-in 0.5s ease-out both',
         'lm-marquee': 'lm-marquee 40s linear infinite',
         'lm-float': 'lm-float 3s ease-in-out infinite',
         'lm-pulse': 'lm-pulse 600ms cubic-bezier(.4,0,.6,1) infinite',

@@ -168,7 +168,7 @@ function HelpInOneMessage() {
 }
 
 export const Features: React.FC = () => (
-  <section id="how" aria-labelledby="how-heading" className="scroll-mt-[68px] pt-24 min-[900px]:pt-28">
+  <section id="how" aria-labelledby="how-heading" className="scroll-mt-[88px] pt-24 min-[900px]:pt-28">
     <div className="lm-container">
       <div className="max-w-[560px]">
         <p className="lm-kicker">Everything in one chat</p>

@@ -23,7 +23,7 @@ function ChatQr({ value }: { value: string }) {
 }
 
 export const CTA: React.FC = () => (
-  <section id="book" aria-labelledby="cta-heading" className="scroll-mt-[68px] pb-24 min-[900px]:pb-28">
+  <section id="book" aria-labelledby="cta-heading" className="scroll-mt-[88px] pb-24 min-[900px]:pb-28">
     <div className="lm-container">
       <div className="relative overflow-hidden rounded-[20px] border border-edge bg-surface p-7 min-[900px]:p-14">
         <div

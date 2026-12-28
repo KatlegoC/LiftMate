@@ -119,7 +119,7 @@ export const AvailableRides: React.FC = () => {
   if (isLoading || rides.length === 0) return null;
 
   return (
-    <section id="find-ride" aria-labelledby="trips-heading" className="scroll-mt-[68px] border-t border-edge-soft py-24 min-[900px]:py-28">
+    <section id="find-ride" aria-labelledby="trips-heading" className="scroll-mt-[88px] border-t border-edge-soft py-24 min-[900px]:py-28">
       <div className="lm-container flex flex-col gap-10">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>

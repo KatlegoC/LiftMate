@@ -31,7 +31,7 @@ export const Faq: React.FC = () => {
   ];
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-[68px] border-t border-edge-soft py-24 min-[900px]:py-28">
+    <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-[88px] border-t border-edge-soft py-24 min-[900px]:py-28">
       <div className="lm-container grid gap-10 min-[900px]:grid-cols-[0.8fr_1.2fr]">
         <div>
           <p className="lm-kicker">FAQ</p>

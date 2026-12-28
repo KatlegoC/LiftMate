@@ -3,7 +3,7 @@ import React from 'react';
 export const Terms: React.FC = () => {
   return (
     <section id="terms">
-      <div className="mx-auto max-w-3xl px-6 pb-24 pt-16 md:pt-28">
+      <div className="mx-auto max-w-3xl px-6 pb-24 pt-[136px] md:pt-[184px]">
         <p className="lm-label m-0">Legal</p>
         <h1 className="m-0 mt-3 font-heading text-[34px] font-medium leading-[1.111] tracking-[-0.01em] sm:text-[46px] sm:leading-[46px]">
           Terms of Service

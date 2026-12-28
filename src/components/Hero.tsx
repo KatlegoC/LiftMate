@@ -1,14 +1,32 @@
 import React from 'react';
-import { ArrowRight, Check, MessageCircle, Route, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, MessageCircle, ShieldCheck } from 'lucide-react';
 import { BOOK_WHATSAPP_URL, DRIVE_WHATSAPP_URL } from '../lib/whatsapp';
 import { usePricing } from '../lib/pricing';
 import { WhatsAppPhone } from './WhatsAppPhone';
+import { RouteMap, type DottedMapData, type MapLabel, type MapRoute } from './ui/map';
+import saMap from '../assets/sa-dotted-map.json';
+
+const HERO_ROUTES: MapRoute[] = [
+  { from: 'capeTown', to: 'johannesburg' },
+  { from: 'johannesburg', to: 'durban' },
+  { from: 'pretoria', to: 'polokwane' },
+  { from: 'capeTown', to: 'george' },
+  { from: 'bloemfontein', to: 'johannesburg' },
+  { from: 'durban', to: 'pietermaritzburg' },
+];
+
+const HERO_LABELS: MapLabel[] = [
+  { city: 'capeTown', text: 'Cape Town', side: 'bottom' },
+  { city: 'johannesburg', text: 'Johannesburg', side: 'right' },
+  { city: 'polokwane', text: 'Polokwane' },
+  { city: 'durban', text: 'Durban', side: 'bottom' },
+];
 
 function FloatingCard({ className, children }: { className: string; children: React.ReactNode }) {
   return (
     <div
       aria-hidden="true"
-      className={`absolute z-10 hidden items-center gap-3 rounded-xl border border-edge bg-surface/95 px-3.5 py-3 shadow-float backdrop-blur min-[900px]:flex ${className}`}
+      className={`absolute z-20 hidden items-center gap-3 rounded-xl border border-edge bg-surface/95 px-3.5 py-3 shadow-float backdrop-blur md:flex ${className}`}
     >
       {children}
     </div>
@@ -23,29 +41,18 @@ export const Hero: React.FC = () => {
     <section className="relative overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #1e1e1e 1px, transparent 1px), linear-gradient(to bottom, #1e1e1e 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-          maskImage: 'radial-gradient(ellipse 70% 70% at 70% 40%, #000 30%, transparent 75%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 70% 40%, #000 30%, transparent 75%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
         className="pointer-events-none absolute -right-40 -top-56 h-[640px] w-[640px] rounded-full"
         style={{ background: 'radial-gradient(circle, rgba(62,207,142,0.18), transparent 65%)' }}
       />
 
-      <div className="lm-container relative grid items-center gap-14 pb-20 pt-14 min-[900px]:grid-cols-[1.05fr_0.95fr] min-[900px]:gap-12 min-[900px]:pb-24 min-[900px]:pt-[88px]">
+      <div className="lm-container relative grid items-center gap-14 pb-20 pt-[128px] min-[900px]:pb-24 min-[900px]:pt-[160px] min-[1200px]:grid-cols-[minmax(0,1fr)_auto] min-[1200px]:gap-12">
         <div>
           <p className="m-0 inline-flex items-center gap-2 rounded-full border border-edge bg-surface/80 px-3 py-1.5 text-[13px] text-muted">
             <MessageCircle size={14} className="text-brand" aria-hidden="true" />
             Runs on WhatsApp · No app to download
           </p>
 
-          <h1 className="mb-0 mt-6 text-[48px] font-semibold leading-[1.02] tracking-[-0.035em] min-[900px]:text-[76px]">
+          <h1 className="mb-0 mt-6 text-[48px] font-semibold leading-[1.02] tracking-[-0.035em] min-[900px]:text-[76px] min-[1200px]:text-[68px]">
             Share the ride.
             <br />
             <span className="text-brand">Split the fuel.</span>
@@ -77,32 +84,36 @@ export const Hero: React.FC = () => {
           </ul>
         </div>
 
-        <div className="relative flex justify-center min-[900px]:justify-end min-[900px]:pr-8">
-          <FloatingCard className="left-0 top-[120px]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand">
-              <ShieldCheck size={17} />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-[13px] font-semibold">Lerato K. is verified</span>
-              <span className="block text-[12px] text-muted">ID · Licence · Car</span>
-            </span>
-          </FloatingCard>
+        <div className="flex flex-col items-center gap-16 md:flex-row md:justify-center md:gap-6 min-[1200px]:justify-end">
+          <RouteMap
+            data={saMap satisfies DottedMapData}
+            routes={HERO_ROUTES}
+            labels={HERO_LABELS}
+            className="w-full max-w-[420px] md:w-[340px] min-[1200px]:w-[300px]"
+            labelClassName="max-md:text-[10px]"
+          />
 
-          <FloatingCard className="left-10 top-[290px]">
-            <span>
-              <span className="block text-[12px] text-muted">Fuel money sent</span>
-              <span className="mt-0.5 block font-mono text-[22px] font-semibold text-brand">R480</span>
-              <span className="block font-mono text-[11.5px] text-muted">at pickup · 06:29</span>
-            </span>
-          </FloatingCard>
+          <div className="relative shrink-0">
+            <FloatingCard className="-left-[88px] top-[70px]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                <ShieldCheck size={17} />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-[13px] font-semibold">Lerato K. is verified</span>
+                <span className="block text-[12px] text-muted">ID · Licence · Car</span>
+              </span>
+            </FloatingCard>
 
-          <FloatingCard className="-left-2.5 bottom-[120px]">
-            <Route size={16} className="text-brand" />
-            <span className="text-[13px] font-medium">Cape Town → Joburg</span>
-            <span className="font-mono text-[12px] text-muted">Sat 06:30</span>
-          </FloatingCard>
+            <FloatingCard className="-left-[72px] top-[470px]">
+              <span>
+                <span className="block text-[12px] text-muted">Fuel money sent</span>
+                <span className="mt-0.5 block font-mono text-[22px] font-semibold text-brand">R480</span>
+                <span className="block font-mono text-[11.5px] text-muted">at pickup · 06:29</span>
+              </span>
+            </FloatingCard>
 
-          <WhatsAppPhone />
+            <WhatsAppPhone />
+          </div>
         </div>
       </div>
     </section>

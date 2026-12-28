@@ -9,7 +9,7 @@ const items = [
 ];
 
 export const TrustStrip: React.FC = () => (
-  <section id="safety" aria-label="Safety" className="scroll-mt-[68px] border-y border-edge-soft bg-band">
+  <section id="safety" aria-label="Safety" className="scroll-mt-[88px] border-y border-edge-soft bg-band">
     <div className="lm-container">
       <ul className="m-0 grid list-none grid-cols-1 divide-y divide-edge-soft p-0 sm:grid-cols-2 sm:divide-y-0 min-[900px]:grid-cols-4 min-[900px]:divide-x">
         {items.map(({ icon: Icon, title, text }) => (
